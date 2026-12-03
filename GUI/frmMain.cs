@@ -90,7 +90,7 @@ namespace GUI
         private void btnSanPham_Click(object sender, EventArgs e)
         {
             ActivateButton(sender, "Quản lý Sản phẩm");
-            // OpenChildForm(new frmSanPham(), sender, "Quản lý Sản phẩm");
+             OpenChildForm(new frmSanPham(), sender, "Quản lý Sản phẩm");
         }
 
         private void btnNhapKho_Click(object sender, EventArgs e)
@@ -108,13 +108,13 @@ namespace GUI
         private void btnKhachHang_Click(object sender, EventArgs e)
         {
             ActivateButton(sender, "Quản lý Khách hàng");
-            // OpenChildForm(new frmKhachHang(), sender, "Quản lý Khách hàng");
+             OpenChildForm(new frmKhachHang(), sender, "Quản lý Khách hàng");
         }
 
         private void btnNhaCungCap_Click(object sender, EventArgs e)
         {
             ActivateButton(sender, "Quản lý Nhà cung cấp");
-            // OpenChildForm(new frmNhaCungCap(), sender, "Quản lý Nhà cung cấp");
+             OpenChildForm(new frmNhaCungCap(), sender, "Quản lý Nhà cung cấp");
         }
 
         private void btnNhanVien_Click(object sender, EventArgs e)

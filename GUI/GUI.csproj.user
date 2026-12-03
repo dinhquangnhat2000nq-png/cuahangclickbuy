@@ -4,10 +4,19 @@
     <Compile Update="frmDangNhap.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="frmKhachHang.Designer.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="frmMain.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Update="frmNhanVien.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="frmSanPham.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="frmNhaCungCap.cs">
       <SubType>Form</SubType>
     </Compile>
   </ItemGroup>
