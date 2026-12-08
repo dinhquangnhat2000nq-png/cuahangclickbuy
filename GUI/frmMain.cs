@@ -13,7 +13,7 @@ namespace GUI
         private Form? activeForm = null;
         private Button? currentButton = null;
 
-        // NÚT DANH SÁCH PHIẾU XUẤT TẠO BẰNG CODE
+        // Hai nút danh sách phiếu
         private Button btnDanhSachPhieuXuat = new Button();
         private Button btnDanhSachPhieuNhap = new Button();
 
@@ -21,15 +21,13 @@ namespace GUI
         {
             InitializeComponent();
 
-            // TẠO NÚT DANH SÁCH PHIẾU XUẤT
-            TaoNutDanhSachPhieuXuat();
-            
+            // Tạo hai nút danh sách phiếu
+            TaoHaiNutDanhSachPhieu();
         }
 
-        // TẠO NÚT DANH SÁCH PHIẾU XUẤT
-        private void TaoNutDanhSachPhieuXuat()
+        // TẠO HAI NÚT DANH SÁCH PHIẾU
+        private void TaoHaiNutDanhSachPhieu()
         {
-            // Lấy panel đang chứa nút Xuất kho
             Control? menu = btnXuatKho.Parent;
 
             if (menu == null)
@@ -38,46 +36,72 @@ namespace GUI
                 return;
             }
 
+            int khoangCach = 5;
+
+            // Sao chép giao diện từ nút Xuất kho
+            SaoChepGiaoDienNut(btnDanhSachPhieuXuat);
+            SaoChepGiaoDienNut(btnDanhSachPhieuNhap);
+
+            // Thiết lập nút danh sách phiếu xuất
             btnDanhSachPhieuXuat.Name = "btnDanhSachPhieuXuat";
             btnDanhSachPhieuXuat.Text = "Danh sách phiếu xuất";
 
-            // Sao chép kích thước và giao diện nút Xuất kho
-            btnDanhSachPhieuXuat.Size = btnXuatKho.Size;
-            btnDanhSachPhieuXuat.Font = btnXuatKho.Font;
-            btnDanhSachPhieuXuat.BackColor = btnXuatKho.BackColor;
-            btnDanhSachPhieuXuat.ForeColor = btnXuatKho.ForeColor;
-            btnDanhSachPhieuXuat.FlatStyle = btnXuatKho.FlatStyle;
-            btnDanhSachPhieuXuat.TextAlign = btnXuatKho.TextAlign;
-            btnDanhSachPhieuXuat.Cursor = Cursors.Hand;
-            btnDanhSachPhieuXuat.Anchor = btnXuatKho.Anchor;
+            // Thiết lập nút danh sách phiếu nhập
+            btnDanhSachPhieuNhap.Name = "btnDanhSachPhieuNhap";
+            btnDanhSachPhieuNhap.Text = "Danh sách phiếu nhập";
 
-            // Đặt nút mới ngay dưới nút Xuất kho
+            // Vị trí nút đầu tiên
             int viTriCu = btnXuatKho.Bottom;
-            int khoangCach = 5;
 
             btnDanhSachPhieuXuat.Location = new Point(
                 btnXuatKho.Left,
                 viTriCu + khoangCach
             );
 
+            // Vị trí nút thứ hai
+            btnDanhSachPhieuNhap.Location = new Point(
+                btnXuatKho.Left,
+                btnDanhSachPhieuXuat.Bottom + khoangCach
+            );
 
-            // Đẩy các nút bên dưới xuống để không bị chồng lên nhau
+            // Đẩy các nút bên dưới xuống
+            int tongKhoangCach =
+                btnDanhSachPhieuXuat.Height +
+                btnDanhSachPhieuNhap.Height +
+                khoangCach * 2;
+
             foreach (Control control in menu.Controls)
             {
                 if (control != btnXuatKho &&
                     control.Top >= viTriCu - 2)
                 {
-                    control.Top += btnDanhSachPhieuXuat.Height + khoangCach;
+                    control.Top += tongKhoangCach;
                 }
             }
 
             // Gắn sự kiện Click
-            btnDanhSachPhieuXuat.Click +=
-                btnDanhSachPhieuXuat_Click;
+            btnDanhSachPhieuXuat.Click += btnDanhSachPhieuXuat_Click;
+            btnDanhSachPhieuNhap.Click += btnDanhSachPhieuNhap_Click;
 
-            // Thêm nút vào menu
+            // Thêm hai nút vào menu
             menu.Controls.Add(btnDanhSachPhieuXuat);
+            menu.Controls.Add(btnDanhSachPhieuNhap);
+
             btnDanhSachPhieuXuat.BringToFront();
+            btnDanhSachPhieuNhap.BringToFront();
+        }
+
+        // SAO CHÉP GIAO DIỆN NÚT XUẤT KHO
+        private void SaoChepGiaoDienNut(Button button)
+        {
+            button.Size = btnXuatKho.Size;
+            button.Font = btnXuatKho.Font;
+            button.BackColor = btnXuatKho.BackColor;
+            button.ForeColor = btnXuatKho.ForeColor;
+            button.FlatStyle = btnXuatKho.FlatStyle;
+            button.TextAlign = btnXuatKho.TextAlign;
+            button.Cursor = Cursors.Hand;
+            button.Anchor = btnXuatKho.Anchor;
         }
 
         // FORM LOAD
@@ -102,7 +126,9 @@ namespace GUI
             btnNhaCungCap.Visible = true;
             btnNhapKho.Visible = true;
             btnXuatKho.Visible = true;
+
             btnDanhSachPhieuXuat.Visible = true;
+            btnDanhSachPhieuNhap.Visible = true;
 
             if (chucVu.Equals("Nhân viên",
                 StringComparison.OrdinalIgnoreCase) ||
@@ -209,6 +235,16 @@ namespace GUI
                 "Danh sách phiếu xuất");
         }
 
+        // DANH SÁCH PHIẾU NHẬP
+        private void btnDanhSachPhieuNhap_Click(
+            object? sender, EventArgs e)
+        {
+            OpenChildForm(
+                new FrmDanhSachPhieuNhap(),
+                sender,
+                "Danh sách phiếu nhập");
+        }
+
         // QUẢN LÝ KHÁCH HÀNG
         private void btnKhachHang_Click(object? sender, EventArgs e)
         {
@@ -235,6 +271,7 @@ namespace GUI
                 sender,
                 "Quản lý Nhân viên");
         }
+
         // BÁO CÁO VÀ THỐNG KÊ
         private void btnThongKe_Click(object? sender, EventArgs e)
         {
@@ -242,7 +279,6 @@ namespace GUI
                 new FrmThongKe(),
                 sender,
                 "Báo cáo & Thống kê");
-        
         }
 
         // ĐĂNG XUẤT
