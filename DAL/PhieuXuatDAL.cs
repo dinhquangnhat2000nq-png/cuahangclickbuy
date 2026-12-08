@@ -8,7 +8,7 @@ namespace DAL
 {
     public class PhieuXuatDAL
     {
-        // 1. Lấy danh sách phiếu xuất
+       
         public DataTable LayDanhSachPhieuXuat()
         {
             string sql = @"
@@ -24,7 +24,6 @@ namespace DAL
             return DataProvider.ExecuteQuerySP(sql);
         }
 
-        // 2. Lấy danh sách sản phẩm
         public DataTable LayDanhSachSanPham()
         {
             string sql = @"
@@ -39,7 +38,6 @@ namespace DAL
             return DataProvider.ExecuteQuerySP(sql);
         }
 
-        // 3. Lấy chi tiết sản phẩm theo mã phiếu xuất
         public DataTable LayChiTietPhieuXuat(int maPX)
         {
             string sql = @"
@@ -71,7 +69,6 @@ namespace DAL
             return dt;
         }
 
-        // 4. Thêm phiếu xuất và cập nhật tồn kho
         public string ThemPhieuXuat(
             PhieuXuatDTO? px,
             DataTable? danhSachChiTiet)
@@ -97,7 +94,6 @@ namespace DAL
                     conn.Open();
                     transaction = conn.BeginTransaction();
 
-                    // 4.1. Thêm phiếu xuất
                     string sqlPhieuXuat = @"
                         INSERT INTO dbo.PhieuXuat
                         (MaNV, NgayXuat, KhachNhan, TongTien)
@@ -137,7 +133,6 @@ namespace DAL
                         maPX = Convert.ToInt32(result);
                     }
 
-                    // 4.2. Thêm chi tiết và trừ tồn kho
                     foreach (DataRow row in danhSachChiTiet.Rows)
                     {
                         if (row["MaSP"] == DBNull.Value ||
@@ -158,7 +153,6 @@ namespace DAL
                                 "Thông tin sản phẩm xuất không hợp lệ.");
                         }
 
-                        // 4.3. Kiểm tra và trừ số lượng tồn
                         string sqlCapNhatKho = @"
                             UPDATE dbo.SanPham
                             SET SoLuongTon = SoLuongTon - @SoLuong
@@ -182,7 +176,6 @@ namespace DAL
                             cmd.ExecuteNonQuery();
                         }
 
-                        // 4.4. Thêm chi tiết phiếu xuất
                         string sqlChiTiet = @"
                             INSERT INTO dbo.ChiTietPhieuXuat
                             (MaPX, MaSP, SoLuong, DonGiaXuat)
@@ -227,7 +220,7 @@ namespace DAL
                         }
                         catch
                         {
-                            // Bỏ qua lỗi rollback.
+
                         }
                     }
 

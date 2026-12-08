@@ -8,7 +8,7 @@ namespace DAL
 {
     public class PhieuNhapDAL
     {
-        // LẤY DANH SÁCH PHIẾU NHẬP
+
         public DataTable LayDanhSachPhieuNhap()
         {
             string sql = @"
@@ -26,7 +26,6 @@ namespace DAL
             return DataProvider.ExecuteQuerySP(sql);
         }
 
-        // LẤY CHI TIẾT PHIẾU NHẬP
         public DataTable LayChiTietPhieuNhap(int maPN)
         {
             string sql = @"
@@ -56,7 +55,6 @@ namespace DAL
             }
         }
 
-        // LẤY DANH SÁCH NHÀ CUNG CẤP
         public DataTable LayDanhSachNCC()
         {
             string sql = @"
@@ -67,7 +65,7 @@ namespace DAL
             return DataProvider.ExecuteQuerySP(sql);
         }
 
-        // LẤY DANH SÁCH SẢN PHẨM
+ 
         public DataTable LayDanhSachSanPham()
         {
             string sql = @"
@@ -82,7 +80,7 @@ namespace DAL
             return DataProvider.ExecuteQuerySP(sql);
         }
 
-        // THÊM PHIẾU NHẬP VÀ CẬP NHẬT TỒN KHO
+
         public string ThemPhieuNhap(
             PhieuNhapDTO pn,
             DataTable danhSachChiTiet)
@@ -104,7 +102,7 @@ namespace DAL
                 {
                     try
                     {
-                        // 1. THÊM PHIẾU NHẬP
+          
                         string sqlPN = @"
                             INSERT INTO dbo.PhieuNhap
                                 (MaNCC, MaNV, NgayNhap, TongTien)
@@ -138,7 +136,7 @@ namespace DAL
                             maPN = Convert.ToInt32(cmd.ExecuteScalar());
                         }
 
-                        // 2. THÊM CHI TIẾT PHIẾU NHẬP
+      
                         foreach (DataRow row in danhSachChiTiet.Rows)
                         {
                             int maSP = Convert.ToInt32(row["MaSP"]);
@@ -154,7 +152,7 @@ namespace DAL
                                 throw new Exception(
                                     "Đơn giá nhập không được âm.");
 
-                            // KIỂM TRA SẢN PHẨM
+      
                             string sqlCheck = @"
                                 SELECT COUNT(*)
                                 FROM dbo.SanPham
@@ -174,7 +172,6 @@ namespace DAL
                                         "Không tìm thấy sản phẩm mã: " + maSP);
                             }
 
-                            // THÊM CHI TIẾT
                             string sqlCT = @"
                                 INSERT INTO dbo.ChiTietPhieuNhap
                                     (MaPN, MaSP, SoLuong, DonGiaNhap)
@@ -204,7 +201,6 @@ namespace DAL
                                 cmd.ExecuteNonQuery();
                             }
 
-                            // CẬP NHẬT TỒN KHO
                             string sqlUpdate = @"
                                 UPDATE dbo.SanPham
                                 SET SoLuongTon = SoLuongTon + @SoLuong,

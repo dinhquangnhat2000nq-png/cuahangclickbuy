@@ -10,13 +10,11 @@ namespace BLL
     {
         private readonly PhieuNhapDAL dal = new PhieuNhapDAL();
 
-        // LẤY DANH SÁCH PHIẾU NHẬP
         public DataTable LayDanhSachPhieuNhap()
         {
             return dal.LayDanhSachPhieuNhap();
         }
 
-        // LẤY CHI TIẾT PHIẾU NHẬP
         public DataTable LayChiTietPhieuNhap(int maPN)
         {
             if (maPN <= 0)
@@ -25,19 +23,16 @@ namespace BLL
             return dal.LayChiTietPhieuNhap(maPN);
         }
 
-        // LẤY DANH SÁCH NHÀ CUNG CẤP
         public DataTable LayDanhSachNCC()
         {
             return dal.LayDanhSachNCC();
         }
 
-        // LẤY DANH SÁCH SẢN PHẨM
         public DataTable LayDanhSachSanPham()
         {
             return dal.LayDanhSachSanPham();
         }
 
-        // THÊM PHIẾU NHẬP
         public string ThemPhieuNhap(
             PhieuNhapDTO pn,
             DataTable danhSachChiTiet)

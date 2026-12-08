@@ -12,19 +12,18 @@ namespace BLL
     {
         private readonly PhieuXuatDAL dal = new PhieuXuatDAL();
 
-        // 1. Lấy danh sách phiếu xuất
+  
         public DataTable LayDanhSachPhieuXuat()
         {
             return dal.LayDanhSachPhieuXuat();
         }
 
-        // 2. Lấy danh sách sản phẩm
         public DataTable LayDanhSachSanPham()
         {
             return dal.LayDanhSachSanPham();
         }
 
-        // 3. Lấy chi tiết phiếu xuất theo mã phiếu
+
         public DataTable LayChiTietPhieuXuat(int maPX)
         {
             if (maPX <= 0)
@@ -33,7 +32,7 @@ namespace BLL
             return dal.LayChiTietPhieuXuat(maPX);
         }
 
-        // 4. Thêm phiếu xuất
+
         public string ThemPhieuXuat(
             PhieuXuatDTO? px,
             DataTable? danhSachChiTiet)
@@ -56,7 +55,6 @@ namespace BLL
             if (string.IsNullOrWhiteSpace(px.KhachNhan))
                 return "Vui lòng nhập tên khách nhận.";
 
-            // Kiểm tra dữ liệu từng sản phẩm
             foreach (DataRow row in danhSachChiTiet.Rows)
             {
                 if (row["MaSP"] == DBNull.Value ||

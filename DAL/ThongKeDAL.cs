@@ -8,7 +8,7 @@ namespace DAL
 {
     public class ThongKeDAL
     {
-        // THONG KE TONG QUAN
+
         public ThongKeDTO LayTongQuan(DateTime tuNgay, DateTime denNgay)
         {
             string sql = @"
@@ -68,7 +68,6 @@ namespace DAL
             };
         }
 
-        // BAO CAO CHI TIET NHAP - XUAT - TON
         public DataTable LayBaoCao(DateTime tuNgay, DateTime denNgay)
         {
             string sql = @"

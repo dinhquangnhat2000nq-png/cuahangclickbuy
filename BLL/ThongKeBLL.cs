@@ -10,7 +10,7 @@ namespace BLL
     {
         private readonly ThongKeDAL dal = new ThongKeDAL();
 
-        // 1. LAY THONG KE TONG QUAN
+
         public ThongKeDTO LayTongQuan(DateTime tuNgay, DateTime denNgay)
         {
             KiemTraKhoangNgay(tuNgay, denNgay);
@@ -18,7 +18,6 @@ namespace BLL
             return dal.LayTongQuan(tuNgay, denNgay);
         }
 
-        // 2. LAY BAO CAO CHI TIET
         public DataTable LayBaoCao(DateTime tuNgay, DateTime denNgay)
         {
             KiemTraKhoangNgay(tuNgay, denNgay);
@@ -26,7 +25,6 @@ namespace BLL
             return dal.LayBaoCao(tuNgay, denNgay);
         }
 
-        // 3. KIEM TRA KHOANG NGAY
         private void KiemTraKhoangNgay(DateTime tuNgay, DateTime denNgay)
         {
             if (denNgay.Date < tuNgay.Date)
