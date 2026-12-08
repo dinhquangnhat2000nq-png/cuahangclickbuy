@@ -1,82 +1,71 @@
 ﻿
-USE QuanLyKhoClickbuy1;
+USE master;
 GO
 
-CREATE TABLE PhieuNhap
-(
-    MaPN INT IDENTITY(1,1) PRIMARY KEY,
-    MaNCC INT NOT NULL,
-    MaNV INT NOT NULL,
-    NgayNhap DATETIME NOT NULL DEFAULT GETDATE(),
-    TongTien DECIMAL(18,2) NOT NULL DEFAULT 0
-);
-GO
-
-CREATE TABLE ChiTietPhieuNhap
-(
-    MaPN INT NOT NULL,
-    MaSP INT NOT NULL,
-    SoLuong INT NOT NULL,
-    DonGiaNhap DECIMAL(18,2) NOT NULL,
-
-    PRIMARY KEY (MaPN, MaSP),
-
-    CONSTRAINT FK_CTPN_PhieuNhap
-        FOREIGN KEY (MaPN) REFERENCES PhieuNhap(MaPN),
-
-    CONSTRAINT CK_CTPN_SoLuong
-        CHECK (SoLuong > 0),
-
-    CONSTRAINT CK_CTPN_DonGia
-        CHECK (DonGiaNhap >= 0)
-);
-GO
-USE QuanLyKhoClickbuy1;
-EXEC sp_help 'SanPham';
-USE QuanLyKhoClickbuy1;
-
-SELECT 
-    TABLE_SCHEMA,
-    TABLE_NAME
-FROM INFORMATION_SCHEMA.TABLES
-WHERE TABLE_TYPE = 'BASE TABLE'
-ORDER BY TABLE_NAME;
-USE QuanLyKhoClickbuy1;
-GO
-
-SELECT 
-    TABLE_NAME AS TenBang,
-    COLUMN_NAME AS TenCot,
-    DATA_TYPE AS KieuDuLieu,
-    CHARACTER_MAXIMUM_LENGTH AS DoDai,
-    IS_NULLABLE AS ChoPhepNull
-FROM INFORMATION_SCHEMA.COLUMNS
-WHERE TABLE_NAME IN (
-    'SanPham',
-    'PhieuNhap',
-    'ChiTietPhieuNhap'
-)
-ORDER BY TABLE_NAME, ORDINAL_POSITION;
-
-USE QuanLyKhoClickbuy1;
-GO
-
--- TẠO BẢNG PHIẾU XUẤT
-IF OBJECT_ID('dbo.PhieuXuat', 'U') IS NULL
+IF DB_ID(N'QuanLyKhoClickbuy2') IS NULL
 BEGIN
-    CREATE TABLE dbo.PhieuXuat
+    CREATE DATABASE QuanLyKhoClickbuy2;
+END
+GO
+
+USE QuanLyKhoClickbuy1;
+GO
+
+
+IF OBJECT_ID(N'dbo.PhieuNhap', N'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.PhieuNhap
     (
-        MaPX INT IDENTITY(1,1) PRIMARY KEY,
-        MaNV INT NOT NULL,
-        NgayXuat DATETIME NOT NULL DEFAULT GETDATE(),
-        KhachNhan NVARCHAR(150) NULL,
-        TongTien DECIMAL(18,2) NOT NULL DEFAULT 0
+        MaPN INT IDENTITY(1,1) PRIMARY KEY,
+        MaNCC INT NOT NULL,
+        MaNV VARCHAR(10) NOT NULL,
+        NgayNhap DATETIME NOT NULL DEFAULT GETDATE(),
+        TongTien DECIMAL(18,2) NOT NULL DEFAULT 0,
+
+        CHECK (TongTien >= 0)
     );
 END
 GO
 
--- TẠO BẢNG CHI TIẾT PHIẾU XUẤT
-IF OBJECT_ID('dbo.ChiTietPhieuXuat', 'U') IS NULL
+
+IF OBJECT_ID(N'dbo.ChiTietPhieuNhap', N'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.ChiTietPhieuNhap
+    (
+        MaPN INT NOT NULL,
+        MaSP INT NOT NULL,
+        SoLuong INT NOT NULL,
+        DonGiaNhap DECIMAL(18,2) NOT NULL,
+
+        PRIMARY KEY (MaPN, MaSP),
+
+        FOREIGN KEY (MaPN)
+            REFERENCES dbo.PhieuNhap(MaPN),
+
+        CHECK (SoLuong > 0),
+        CHECK (DonGiaNhap >= 0)
+    );
+END
+GO
+
+
+IF OBJECT_ID(N'dbo.PhieuXuat', N'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.PhieuXuat
+    (
+        MaPX INT IDENTITY(1,1) PRIMARY KEY,
+        MaNV VARCHAR(10) NOT NULL,
+        NgayXuat DATETIME NOT NULL DEFAULT GETDATE(),
+        KhachNhan NVARCHAR(100) NULL,
+        TongTien DECIMAL(18,2) NOT NULL DEFAULT 0,
+
+        CHECK (TongTien >= 0)
+    );
+END
+GO
+
+
+IF OBJECT_ID(N'dbo.ChiTietPhieuXuat', N'U') IS NULL
 BEGIN
     CREATE TABLE dbo.ChiTietPhieuXuat
     (
@@ -85,38 +74,32 @@ BEGIN
         SoLuong INT NOT NULL,
         DonGiaXuat DECIMAL(18,2) NOT NULL,
 
-        CONSTRAINT PK_ChiTietPhieuXuat
-            PRIMARY KEY (MaPX, MaSP),
+        PRIMARY KEY (MaPX, MaSP),
 
-        CONSTRAINT FK_CTPX_PhieuXuat
-            FOREIGN KEY (MaPX)
+        FOREIGN KEY (MaPX)
             REFERENCES dbo.PhieuXuat(MaPX),
 
-        CONSTRAINT FK_CTPX_SanPham
-            FOREIGN KEY (MaSP)
-            REFERENCES dbo.SanPham(MaSP),
-
-        CONSTRAINT CK_CTPX_SoLuong
-            CHECK (SoLuong > 0),
-
-        CONSTRAINT CK_CTPX_DonGia
-            CHECK (DonGiaXuat >= 0)
+        CHECK (SoLuong > 0),
+        CHECK (DonGiaXuat >= 0)
     );
 END
 GO
 
--- KIỂM TRA KẾT QUẢ
-SELECT TABLE_NAME
+
+SELECT DB_NAME() AS DatabaseHienTai;
+GO
+
+
+
+SELECT TABLE_NAME AS TenBang
 FROM INFORMATION_SCHEMA.TABLES
-WHERE TABLE_NAME IN ('PhieuXuat', 'ChiTietPhieuXuat');
-GO
-USE QuanLyKhoClickbuy1;
+WHERE TABLE_TYPE = 'BASE TABLE'
+ORDER BY TABLE_NAME;
 GO
 
-SELECT * FROM PhieuXuat;
-SELECT * FROM ChiTietPhieuXuat;
 
-SELECT MaSP, TenSP, SoLuongTon
-FROM SanPham;
-SELECT * FROM PhieuNhap;
-SELECT * FROM ChiTietPhieuNhap;
+SELECT * FROM dbo.PhieuNhap;
+SELECT * FROM dbo.ChiTietPhieuNhap;
+SELECT * FROM dbo.PhieuXuat;
+SELECT * FROM dbo.ChiTietPhieuXuat;
+GO
