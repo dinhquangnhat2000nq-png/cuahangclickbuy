@@ -4,9 +4,6 @@
     <Compile Update="frmDangNhap.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="FrmDanhSachPhieuXuat.cs.cs">
-      <SubType>Form</SubType>
-    </Compile>
     <Compile Update="frmKhachHang.Designer.cs">
       <SubType>Form</SubType>
     </Compile>
