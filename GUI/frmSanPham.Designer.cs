@@ -407,7 +407,7 @@
         private Label label4;
         private Label label3;
         private Label label2;
-        private TextBox textBox4;
+        
         private TextBox txtMaSP;
         private ContextMenuStrip contextMenuStrip1;
         private ComboBox cboLoaiSP;

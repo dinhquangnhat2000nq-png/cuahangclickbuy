@@ -23,3 +23,7 @@ VALUES
 ('NV03', N'Lê Hoàng Nam', '0909112233', N'Hà Nội', N'Ban hang', 'banhang', '123456', 1),
 ('NV04', N'Phạm Minh Tuấn', '0933445566', N'Hà Nội', N'Ban hang', 'khoa', '123456', 0);
 GO
+USE QuanLyKhoClickbuy;
+GO
+
+SELECT * FROM NhanVien;
