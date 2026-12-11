@@ -237,7 +237,7 @@ namespace GUI
 
                 string ketQua = bll.ThemPhieuXuat(px, dtChiTiet);
 
-                if (ketQua == "Thành công")
+                if (ketQua == "OK")
                 {
                     MessageBox.Show(
                         "Xuất kho thành công!",
