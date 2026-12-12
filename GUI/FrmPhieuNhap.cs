@@ -22,7 +22,7 @@ namespace GUI
             TaiDuLieu();
         }
 
-    
+
 
         private void TaoBangChiTiet()
         {
@@ -81,7 +81,7 @@ namespace GUI
             }
         }
 
-  
+
 
         private void btnThemSP_Click(object? sender, EventArgs e)
         {
@@ -145,7 +145,7 @@ namespace GUI
             txtSoLuong.Focus();
         }
 
-     
+
         private void btnXoaSP_Click(object? sender, EventArgs e)
         {
             if (dgvChiTiet.CurrentRow == null)
@@ -166,7 +166,7 @@ namespace GUI
             }
         }
 
-     
+
 
         private decimal TinhTongTien()
         {
@@ -183,7 +183,7 @@ namespace GUI
             return tong;
         }
 
-    
+
 
         private void btnLuu_Click(object? sender, EventArgs e)
         {
@@ -248,7 +248,7 @@ namespace GUI
             }
         }
 
-    
+
 
         private void btnLamMoi_Click(object? sender, EventArgs e)
         {
@@ -264,6 +264,11 @@ namespace GUI
                 cboSanPham.SelectedIndex = 0;
 
             TinhTongTien();
+        }
+
+        private void FrmPhieuNhap_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

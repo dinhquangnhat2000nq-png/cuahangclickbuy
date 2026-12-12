@@ -1,5 +1,4 @@
-﻿
-#nullable enable
+﻿#nullable enable
 
 using System;
 using System.Data;
@@ -270,6 +269,11 @@ namespace GUI
         private void btnDong_Click(object? sender, EventArgs e)
         {
             Close();
+        }
+
+        private void FrmPhieuXuat_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }
